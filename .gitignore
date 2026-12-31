@@ -1,0 +1,8 @@
+node_modules/
+tests/browser/shots/
+tests/browser/last-run.*
+tests/browser/reg_*
+*.log
+tools/server-*.log
+.DS_Store
+Thumbs.db
