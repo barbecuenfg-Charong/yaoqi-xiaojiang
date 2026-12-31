@@ -267,5 +267,5 @@ js/ui/screen_*.js     首页、学习页、训练页、教练工具页、赛季�
 - 自动化已在桌面 Chrome 与 Chrome 移动/触屏模拟（`mobile: true` + CDP 多点触摸，覆盖 iPad 1024×768 / 1194×834、安卓平板 1280×800、手机 844×390 / 390×844、iPad 768×1024、`file://` 方式）验证；**Safari / iOS、微信内置浏览器、真机 iPad / 安卓平板的多指触控延迟与手感、地址栏伸缩影响尚未真机验证**。
 - 中文译名没有逐条对照官方中文规则书。
 - 电脑对手和手感参数（速度、拔旗距离、接球半径）是按 U10 孩子设定的估计值，没有经过真实孩子的试玩校准。
-- 没有部署到静态托管；局域网访问需要自己运行 `局域网开游戏.bat`。
+- 已部署到 GitHub Pages 静态托管（仓库 `https://github.com/barbecuenfg-Charong/yaoqi-xiaojiang`，`main` 根目录 + `.nojekyll`），公网在线地址：`https://barbecuenfg-charong.github.io/yaoqi-xiaojiang/`（与局域网 `局域网开游戏.bat` 方式并存；线上存档按 `github.io` 域名独立存储）。
 - 进度存在浏览器本地，清缓存会丢（用备份码带走）。

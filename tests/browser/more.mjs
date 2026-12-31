@@ -13,7 +13,19 @@ export async function register(H) {
     const info = (e) => {
       const r = e.getBoundingClientRect(), x = Math.round(r.left + r.width / 2), y = Math.round(r.top + r.height / 2);
       const top = y > 0 && y < innerHeight && x > 0 && x < innerWidth ? document.elementFromPoint(x, y) : null;
-      return { x, y, w: Math.round(r.width), h: Math.round(r.height), n: list.length, covered: !!(top && top !== e && !e.contains(top)), t: e.textContent.replace(/\s+/g, ' ').trim().slice(0, 50) };
+      const covered = !!(top && top !== e && !e.contains(top));
+      let wheel = null, sc = e.parentElement;
+      while (sc && sc !== document.body && sc !== document.documentElement) {
+        const cs = getComputedStyle(sc);
+        if (/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight > sc.clientHeight + 4) {
+          const sr = sc.getBoundingClientRect(), wy = Math.round(sr.top + sr.height * 0.42);
+          const dir = (r.bottom > sr.bottom - 8 || (covered && r.top >= sr.top + sr.height * 0.42)) ? 280 : -280;
+          wheel = { wx: Math.round(sr.left + sr.width / 2), wy, deltaY: dir };
+          break;
+        }
+        sc = sc.parentElement;
+      }
+      return { x, y, w: Math.round(r.width), h: Math.round(r.height), n: list.length, covered, wheel, t: e.textContent.replace(/\s+/g, ' ').trim().slice(0, 50) };
     };
     const e = list[index || 0];
     if (!e) return null;
@@ -47,7 +59,10 @@ export async function register(H) {
       log.push(JSON.stringify(c));
       if (i === 3) log.shift(); // 只留最近几步
       if (c && !c.covered && (c.w == null || c.w > 0) && (c.h == null || c.h > 0) && c.x > 2 && c.x < p.vp.width - 2 && c.y > 0 && c.y < p.vp.height - 4) { await p.click(c.x, c.y); return c; }
-      if (c && (c.w == null || c.w > 0) && (c.y >= p.vp.height - 4 || c.y < 90 || !c.covered)) await p.wheel(p.vp.width / 2, p.vp.height / 2, c.y >= p.vp.height - 4 ? 280 : -280);
+      if (c && (c.w == null || c.w > 0) && (c.y >= p.vp.height - 4 || c.y < 90 || c.covered)) {
+        if (c.wheel) await p.wheel(c.wheel.wx, c.wheel.wy, c.wheel.deltaY);
+        else await p.wheel(p.vp.width / 2, p.vp.height / 2, c.y >= p.vp.height - 4 ? 280 : -280);
+      }
       await sleep(140);
     }
     trace.push('点不到 ' + label + '「' + (args[1] || '') + '」：' + log.join(' › '));
